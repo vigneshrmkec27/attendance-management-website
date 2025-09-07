@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to your attendance dashboard</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            <div id="successMessage" class="success-message"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="button" id="forgotPasswordBtn" class="btn btn-secondary">Forgot Password</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Change Password Form -->
+    <div id="changePasswordPage" class="login-container" style="display: none;">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Change Password</h1>
+                <p>Update your account password</p>
+            </div>
+            
+            <div id="changeErrorMessage" class="error-message"></div>
+            <div id="changeSuccessMessage" class="success-message"></div>
+            
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="oldPassword">Old Password</label>
+                    <input type="password" id="oldPassword" name="oldPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Re-enter New Password</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Update Password</button>
+                <button type="button" id="backToLoginBtn" class="btn btn-secondary">Back to Login</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="dashboard">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span>🏠</span>
+                <span>Home</span>
+            </div>
+            <button class="hamburger" id="hamburgerBtn">☰</button>
+        </nav>
+        
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <nav class="sidebar-nav">
+                    <a href="#" onclick="showSection('students')">Students</a>
+                    <a href="#" onclick="showSection('section')">Section</a>
+                    <a href="#" onclick="showSection('faculty')">Faculty</a>
+                    <a href="#" onclick="showSection('graph')">Graph</a>
+                    <a href="#" onclick="showSection('reports')">Reports</a>
+                    <a href="#" onclick="showSection('settings')">Settings</a>
+                    <a href="#" onclick="logout()">Log Out</a>
+                </nav>
+            </aside>
+            
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <p>Department (ECE) - Electronics & Communication Engineering</p>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">245</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Overall Attendance</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Active Subjects</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">18</div>
+                        <div class="stat-label">Defaulters</div>
+                    </div>
+                </div>
+                
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Graph Section -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Year-wise Attendance Overview</h3>
+                        </div>
+                        <div class="chart-placeholder">
+                            📊 Interactive Bar Chart<br>
+                            Years (1st → 4th) vs Attendance %
+                        </div>
+                    </div>
+                    
+                    <!-- Year-wise Attendance -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Year-wise Details</h3>
+                        </div>
+                        <div class="dropdown">
+                            <select id="yearSelect">
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="stats-grid">
+                            <div style="text-align: center; padding: 1rem; background: #f7fafc; border-radius: 12px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #2d3748;">65</div>
+                                <div style="color: #718096;">Total Students</div>
+                            </div>
+                            <div style="text-align: center; padding: 1rem; background: #f7fafc; border-radius: 12px;">
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #2d3748;">59</div>
+                                <div style="color: #718096;">Students Present</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom Section -->
+                <div class="dashboard-grid">
+                    <!-- Attendance Records -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Attendance Records</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Subject</th>
+                                        <th>Attendance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-09-07</td>
+                                        <td>Digital Signal Processing</td>
+                                        <td>85%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-09-06</td>
+                                        <td>Microprocessors</td>
+                                        <td>92%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-09-05</td>
+                                        <td>Communication Systems</td>
+                                        <td>88%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Subject-wise Attendance -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Subject-wise Attendance</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Attendance %</th>
+                                        <th>Defaulters</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>DSP</td>
+                                        <td>85%</td>
+                                        <td>3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Microprocessors</td>
+                                        <td>92%</td>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Communication</td>
+                                        <td>88%</td>
+                                        <td>4</td>
+                                    </tr>
+                                    <tr>
+                                        <td>VLSI Design</td>
+                                        <td>90%</td>
+                                        <td>2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Overlay for mobile -->
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>
