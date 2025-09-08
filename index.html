@@ -4,16 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Attendance Management System</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Login Page -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="loader"></div>
+        <h1 class="splash-title">Attendance Management System</h1>
+    </div>
+
     <div id="loginPage" class="login-container">
         <div class="login-card">
             <div class="login-header">
                 <h1>Welcome Back</h1>
-                <p>Sign in to your attendance dashboard</p>
+                <p>Sign in to view attendance dashboard</p>
             </div>
             
             <div id="errorMessage" class="error-message"></div>
@@ -22,12 +26,12 @@
             <form id="loginForm">
                 <div class="form-group">
                     <label for="username">Username</label>
-                    <input type="text" id="username" name="username" required>
+                    <input type="text" id="username" name="username" required placeholder="e.g., admin">
                 </div>
                 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
+                    <input type="password" id="password" name="password" required placeholder="e.g., 1234">
                 </div>
                 
                 <button type="submit" class="btn btn-primary">Login</button>
@@ -36,7 +40,6 @@
         </div>
     </div>
     
-    <!-- Change Password Form -->
     <div id="changePasswordPage" class="login-container" style="display: none;">
         <div class="login-card">
             <div class="login-header">
@@ -69,9 +72,7 @@
         </div>
     </div>
     
-    <!-- Dashboard Page -->
     <div id="dashboardPage" class="dashboard">
-        <!-- Navigation Bar -->
         <nav class="navbar">
             <div class="navbar-brand">
                 <span>🏠</span>
@@ -81,7 +82,6 @@
         </nav>
         
         <div class="main-content">
-            <!-- Sidebar -->
             <aside class="sidebar" id="sidebar">
                 <nav class="sidebar-nav">
                     <a href="#" onclick="showSection('students')">Students</a>
@@ -94,15 +94,12 @@
                 </nav>
             </aside>
             
-            <!-- Content Area -->
             <main class="content-area">
-                <!-- Dashboard Header -->
                 <div class="dashboard-header">
                     <h1>Dashboard</h1>
                     <p>Department (ECE) - Electronics & Communication Engineering</p>
                 </div>
                 
-                <!-- Statistics Cards -->
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-value">245</div>
@@ -122,9 +119,7 @@
                     </div>
                 </div>
                 
-                <!-- Main Dashboard Grid -->
                 <div class="dashboard-grid">
-                    <!-- Graph Section -->
                     <div class="card">
                         <div class="card-header">
                             <h3>Year-wise Attendance Overview</h3>
@@ -135,7 +130,6 @@
                         </div>
                     </div>
                     
-                    <!-- Year-wise Attendance -->
                     <div class="card">
                         <div class="card-header">
                             <h3>Year-wise Details</h3>
@@ -148,22 +142,20 @@
                                 <option value="4th">4th Year</option>
                             </select>
                         </div>
-                        <div class="stats-grid">
-                            <div style="text-align: center; padding: 1rem; background: #f7fafc; border-radius: 12px;">
-                                <div style="font-size: 1.5rem; font-weight: 700; color: #2d3748;">65</div>
-                                <div style="color: #718096;">Total Students</div>
+                        <div class="stats-grid-inner">
+                            <div class="mini-stat-card">
+                                <div class="mini-stat-value">65</div>
+                                <div class="mini-stat-label">Total Students</div>
                             </div>
-                            <div style="text-align: center; padding: 1rem; background: #f7fafc; border-radius: 12px;">
-                                <div style="font-size: 1.5rem; font-weight: 700; color: #2d3748;">59</div>
-                                <div style="color: #718096;">Students Present</div>
+                            <div class="mini-stat-card">
+                                <div class="mini-stat-value">59</div>
+                                <div class="mini-stat-label">Students Present</div>
                             </div>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Bottom Section -->
-                <div class="dashboard-grid">
-                    <!-- Attendance Records -->
+                <div class="dashboard-grid-bottom">
                     <div class="card">
                         <div class="card-header">
                             <h3>Recent Attendance Records</h3>
@@ -198,7 +190,6 @@
                         </div>
                     </div>
                     
-                    <!-- Subject-wise Attendance -->
                     <div class="card">
                         <div class="card-header">
                             <h3>Subject-wise Attendance</h3>
@@ -242,8 +233,7 @@
         </div>
     </div>
     
-    <!-- Overlay for mobile -->
-    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+    <div id="overlay" class="overlay"></div>
     
     <script src="script.js" defer></script>
 </body>
