@@ -1,3 +1,20 @@
+// --- SPLASH SCREEN LOGIC ---
+window.addEventListener('load', () => {
+    const splashScreen = document.getElementById('splashScreen');
+    
+    // Hide splash screen after 3 seconds
+    setTimeout(() => {
+        splashScreen.classList.add('hidden');
+        // Remove from DOM after transition ends for performance
+        setTimeout(() => {
+            splashScreen.style.display = 'none';
+        }, 500); 
+    }, 3000);
+});
+
+
+// --- EXISTING FUNCTIONALITY ---
+
 // DOM Elements
 const loginPage = document.getElementById("loginPage");
 const changePasswordPage = document.getElementById("changePasswordPage");
@@ -18,6 +35,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
     errorMessage.style.display = "none";
     successMessage.style.display = "none";
     
+    // Simple validation (remains unchanged)
     if (username === "admin" && password === "1234") {
         loginPage.style.display = "none";
         dashboardPage.style.display = "block";
@@ -53,19 +71,28 @@ document.getElementById("changePasswordForm").addEventListener("submit", functio
         return;
     }
     
+    if (newPassword.length < 4) {
+        errorMessage.innerText = "New password must be at least 4 characters!";
+        errorMessage.style.display = "block";
+        return;
+    }
+
     if (newPassword !== confirmPassword) {
-        errorMessage.innerText = "Passwords do not match!";
+        errorMessage.innerText = "New passwords do not match!";
         errorMessage.style.display = "block";
         return;
     }
     
-    successMessage.innerText = "Password updated successfully!";
+    successMessage.innerText = "Password updated successfully! Redirecting...";
     successMessage.style.display = "block";
     
+    // Redirect back to login after showing success
     setTimeout(() => {
         changePasswordPage.style.display = "none";
         loginPage.style.display = "flex";
-    }, 1500);
+        // Clear success message for next time
+        successMessage.style.display = "none";
+    }, 2000);
 });
 
 // Back to Login Button
@@ -80,14 +107,20 @@ hamburgerBtn.addEventListener("click", () => {
     overlay.classList.toggle("active");
 });
 
-function closeSidebar() {
+// Close sidebar when overlay is clicked
+overlay.addEventListener('click', () => {
     sidebar.classList.add("collapsed");
     overlay.classList.remove("active");
-}
+});
 
 // Section Switching (dummy)
 function showSection(section) {
     alert(`Showing ${section} section (demo only)`);
+    // On mobile, close sidebar after clicking a link
+    if (window.innerWidth <= 768) {
+        sidebar.classList.add("collapsed");
+        overlay.classList.remove("active");
+    }
 }
 
 // Logout
